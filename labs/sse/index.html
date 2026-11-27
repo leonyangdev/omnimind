@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SSE 流式推送示例</title>
+  <style>
+    body { max-width: 36rem; margin: 4rem auto; padding: 0 1rem; font: 1rem/1.6 system-ui, sans-serif; }
+    button { font: inherit; margin-right: .5rem; padding: .25rem .8rem; }
+    progress { display: block; width: 100%; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <h1>SSE 流式推送示例</h1>
+  <p>启动后，服务端会在同一个连接上逐条推送任务进度。</p>
+  <button id="start">开始</button>
+  <button id="stop" disabled>停止</button>
+  <progress id="progress" aria-label="任务进度" value="0" max="5"></progress>
+  <p id="status" role="status">尚未开始</p>
+  <ol id="messages"></ol>
+
+  <script>
+    const start = document.querySelector('#start');
+    const stop = document.querySelector('#stop');
+    const progress = document.querySelector('#progress');
+    const status = document.querySelector('#status');
+    const messages = document.querySelector('#messages');
+    let source;
+
+    function disconnect(message) {
+      source.close();
+      status.textContent = message;
+      start.disabled = false;
+      stop.disabled = true;
+    }
+
+    start.addEventListener('click', () => {
+      progress.value = 0;
+      messages.replaceChildren();
+      status.textContent = '正在连接…';
+      start.disabled = true;
+      stop.disabled = false;
+      source = new EventSource('/events');
+
+      source.addEventListener('progress', (event) => {
+        const { step, total } = JSON.parse(event.data);
+        progress.max = total;
+        progress.value = step;
+        status.textContent = `收到进度 ${step}/${total}`;
+        const item = document.createElement('li');
+        item.textContent = status.textContent;
+        messages.append(item);
+      });
+      source.addEventListener('done', (event) => disconnect(JSON.parse(event.data).message));
+      source.addEventListener('error', () => disconnect('连接中断，请重新开始。'));
+    });
+
+    stop.addEventListener('click', () => disconnect('已停止接收。'));
+  </script>
+</body>
+</html>
