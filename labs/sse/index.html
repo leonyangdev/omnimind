@@ -28,6 +28,7 @@
     let source;
 
     function disconnect(message) {
+      // 主动关闭 EventSource，避免任务完成或手动停止后浏览器自动重连。
       source.close();
       status.textContent = message;
       start.disabled = false;
@@ -40,8 +41,10 @@
       status.textContent = '正在连接…';
       start.disabled = true;
       stop.disabled = false;
+      // EventSource 发起一次 GET，后续进度都从同一个响应接收，不需要轮询。
       source = new EventSource('/events');
 
+      // 监听器名称对应服务端的 event 字段，event.data 是尚未解析的 JSON 文本。
       source.addEventListener('progress', (event) => {
         const { step, total } = JSON.parse(event.data);
         progress.max = total;
