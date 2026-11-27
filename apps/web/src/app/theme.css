@@ -1,0 +1,44 @@
+:root {
+  --background: #f5f6fa;
+  --foreground: #191e32;
+  --card: #ffffff;
+  --card-foreground: #191e32;
+  --popover: #ffffff;
+  --popover-foreground: #191e32;
+  --primary: #5348c4;
+  --primary-foreground: #ffffff;
+  --secondary: #f0effb;
+  --secondary-foreground: #433a9d;
+  --muted: #f0f1f7;
+  --muted-foreground: #555f78;
+  --accent: #eeebff;
+  --accent-foreground: #4438a5;
+  --border: #dee2ee;
+  --input: #cbd1e3;
+  --ring: #6558d3;
+  --destructive: #ad252f;
+  --radius: 0.625rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+}

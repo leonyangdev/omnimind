@@ -1,0 +1,43 @@
+{
+  "openapi": "3.1.0",
+  "info": { "title": "OmniMind scaffold demo", "version": "1.0.0" },
+  "paths": {
+    "/demo/resources": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Synthetic resource list",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ResourceList" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Resource": {
+        "type": "object",
+        "required": ["id", "name", "kind"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "kind": { "type": "string", "enum": ["markdown", "pdf", "text"] }
+        }
+      },
+      "ResourceList": {
+        "type": "object",
+        "required": ["items"],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/Resource" }
+          }
+        }
+      }
+    }
+  }
+}
